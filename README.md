@@ -4,6 +4,8 @@
 
 線上看: https://snowoak-agent.github.io/steam-train/
 
+宣傳短片(16 秒,有聲音): https://github.com/snowoak-agent/steam-train/releases/tag/promo-video-v1
+
 - 拖曳轉動,兩指或滾輪拉近拉遠。視角有跟車、駕駛室、車站、鐵橋、全景。
 - 開車、停車,用滑桿調車速,往左拉就倒車;也可以鳴笛、停靠車站。
 - 電腦快捷鍵: 空白鍵開停、上下鍵調速、H 鳴笛、S 停靠、M 靜音、1 到 5 換視角。
