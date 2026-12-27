@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head>
+<!--LICENSES--><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#8fb9d8"><title>雲谷小火車</title>
+<style>
+:root{--ink:#2a2119;--paper:rgba(250,244,230,.93);--line:rgba(70,48,28,.2);--red:#a3271c;--dim:#6d5c49;--serif:"Noto Serif TC","Songti TC","PMingLiU",serif;--sans:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
+[data-scene=night]{--ink:#f1e6d0;--paper:rgba(24,30,44,.92);--line:rgba(240,220,180,.2);--red:#c4402f;--dim:#b3a78f}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;overflow:hidden;background:#b9d2e4;font-family:var(--sans);color:var(--ink);overscroll-behavior:none;user-select:none;-webkit-user-select:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}#c:active{cursor:grabbing}
+button,input{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer;touch-action:manipulation;white-space:nowrap}
+:focus-visible{outline:2px solid #e0a83c;outline-offset:2px}
+.card{background:var(--paper);border-radius:14px;box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 8px 28px rgba(20,18,30,.22);transition:background .8s,color .8s}
+#top{position:fixed;top:calc(12px + env(safe-area-inset-top));left:calc(12px + env(safe-area-inset-left));right:calc(12px + env(safe-area-inset-right));display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}#top>*{pointer-events:auto}
+#plate{padding:9px 15px 10px;min-width:134px;pointer-events:none}
+#plate h1{margin:0;font:700 17px/1.25 var(--serif);letter-spacing:.12em}#plate p{margin:3px 0 0;font-size:13px;color:var(--dim);font-variant-numeric:tabular-nums}#v{font-size:15px;font-weight:700;color:var(--ink)}
+.seg{display:flex;padding:4px;gap:2px}.seg button{min-height:40px;padding:0 13px;border-radius:10px;font-size:14px;color:var(--dim);transition:background .2s,color .2s}.seg button[aria-pressed=true]{background:var(--red);color:#fff6e4;font-weight:600}
+#right{display:flex;gap:8px;align-items:flex-start}#mute{width:48px;height:48px;display:grid;place-items:center}#mute svg{width:21px}#mute .x{display:none}#mute[aria-pressed=true] .x{display:block}#mute[aria-pressed=true] .w{display:none}
+#dockbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:9px;width:max-content;max-width:calc(100vw - 20px)}
+#ctl{display:flex;align-items:center;gap:14px;padding:10px 12px}
+.b{min-height:46px;padding:0 17px;border-radius:11px;font-size:15px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line)}.b svg{width:18px;height:18px;flex:none}.b:active,.seg button:active{transform:translateY(1px)}
+#go{background:var(--red);color:#fff6e4;border-color:transparent;min-width:98px}#go .p{display:none}#go.run .p{display:block}#go.run .g{display:none}#dock[aria-pressed=true]{background:#d9a441;color:#2a1d0a;border-color:transparent}
+#sp{width:250px}#sp div{display:flex;justify-content:space-between;font-size:12px;color:var(--dim);line-height:1.3}#set{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+#speed{appearance:none;-webkit-appearance:none;width:100%;height:30px;margin:0;background:none;display:block;cursor:pointer;touch-action:none;--a:33%;--b:64%}
+#speed::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,transparent calc(33.33% - 1px),var(--ink) calc(33.33% - 1px) calc(33.33% + 1px),transparent calc(33.33% + 1px)),linear-gradient(90deg,var(--line) var(--a),#d9a441 var(--a) var(--b),var(--line) var(--b))}
+#speed::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--line) var(--a),#d9a441 var(--a) var(--b),var(--line) var(--b))}
+#speed::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;background:radial-gradient(circle at 50% 38%,#f6d58a,#c98f2e);border:2px solid #fff6e4;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+#speed::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#d9a441;border:2px solid #fff6e4}
+#toast,#hint{position:fixed;left:50%;transform:translate(-50%,8px);padding:9px 16px;border-radius:20px;font-size:14px;background:rgba(28,22,18,.84);color:#fbf1dc;opacity:0;transition:opacity .35s,transform .35s;pointer-events:none;white-space:nowrap}#toast{top:calc(84px + env(safe-area-inset-top))}#toast.on{opacity:1;transform:translate(-50%,0)}
+#hint{bottom:calc(158px + env(safe-area-inset-bottom));opacity:1;transform:translate(-50%,0)}#hint.off{opacity:0}
+#load{position:fixed;inset:0;display:grid;place-items:center;background:#e9dfca;color:#4b3626;font:700 20px var(--serif);letter-spacing:.2em;transition:opacity .8s;text-align:center;padding:24px}#nojs{position:fixed;inset:0;display:grid;place-content:center;z-index:9;background:#e9dfca;color:#4b3626;font-size:16px;line-height:1.8;text-align:center;padding:24px}#load.off{opacity:0;pointer-events:none}
+@media(max-width:720px){#top{gap:8px}#plate{padding:7px 11px 8px;min-width:0}#plate h1{font-size:15px;letter-spacing:.06em}#plate p{font-size:12px}#right{gap:6px}.seg button{padding:0 10px;min-height:42px}#right .seg button{padding:0 9px;font-size:13px}#mute{width:42px;height:50px}
+ #dockbar{width:calc(100vw - 20px)}#dockbar .seg{width:100%}#dockbar .seg button{flex:1;padding:0 2px}#ctl{width:100%;flex-wrap:wrap;gap:8px;padding:10px 11px 11px}#sp{width:100%;order:-1}.b{flex:1;padding:0 6px;min-height:48px}#hint{bottom:calc(222px + env(safe-area-inset-bottom))}}
+@media(max-height:460px){#dockbar{flex-direction:row;gap:8px;bottom:calc(8px + env(safe-area-inset-bottom))}#ctl{padding:5px 8px;gap:8px}#sp{width:130px}.b{min-height:42px;padding:0 10px;font-size:13px}#go{min-width:78px}#dockbar .seg button{padding:0 8px;font-size:13px}#plate h1{font-size:14px}#hint{bottom:76px}#dockbar{width:max-content}#ctl{flex-wrap:nowrap;width:auto}#sp{order:0}#dockbar .seg{width:auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<canvas id="c" aria-label="山谷裡的蒸汽小火車,可拖曳環繞、滾輪或雙指縮放"></canvas>
+<div id="top"><div id="plate" class="card"><h1>雲谷小火車</h1><p><span id="v">0</span> 公里/時・<span id="place">停車中</span></p></div>
+<div id="right"><div class="seg card" role="group" aria-label="景色"><button data-theme="sunny" aria-pressed="true">晴天</button><button data-theme="mist" aria-pressed="false">晨霧</button><button data-theme="night" aria-pressed="false">夜晚</button></div>
+<button id="mute" class="card" aria-label="關閉聲音" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500z" fill="currentColor"/><path class="w" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="x" d="m16 9.500 5 5m0-5-5 5"/></svg></button></div></div>
+<div id="hint">拖曳環繞・滾輪或雙指縮放</div><div id="toast" role="status"></div>
+<div id="dockbar"><div class="seg card" role="group" aria-label="視角"><button data-view="follow" aria-pressed="true">跟車</button><button data-view="cab" aria-pressed="false">駕駛室</button><button data-view="station" aria-pressed="false">車站</button><button data-view="bridge" aria-pressed="false">鐵橋</button><button data-view="all" aria-pressed="false">全景</button></div>
+<div id="ctl" class="card"><button id="go" class="b"><svg class="g" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.500v15l12-7.500z"/></svg><svg class="p" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="1.500"/></svg><span>開車</span></button>
+<div id="sp"><div><span>倒車</span><span id="set">前進 28</span><span>前進</span></div><input id="speed" type="range" min="-30" max="60" step="1" value="28" aria-label="車速"></div>
+<button id="horn" class="b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h9l6-4v12l-6-4H4z"/><path d="M7 14v5h3v-5"/></svg><span>鳴笛</span></button>
+<button id="dock" class="b" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 5l9 6M5 11v8h14v-8M10 19v-5h4v5"/></svg><span>停靠車站</span></button></div></div>
+<noscript><style>#load{display:none}</style><div id="nojs">這個作品要執行 JavaScript 才看得到。<br>如果是從訊息或信件點開的,請改用瀏覽器開啟。</div></noscript>
+<div id="load">火車準備中…</div>
+<script>/*APP*/</script></body></html>
